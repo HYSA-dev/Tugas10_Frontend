@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katalog Produk - Halaman User</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <h1>Katalog Produk Digital</h1>
+      <div class="nav-links">
+        <a href="index.html" class="active">Katalog User</a>
+        <a href="admin.html">Dashboard Admin</a>
+      </div>
+    </nav>
+
+    <main class="container">
+      <section class="hero-banner">
+        <div class="hero-content">
+          <span class="hero-tag">Katalog Resmi & Real-Time</span>
+          <h2>Temukan Perangkat & Aksesoris Terbaik</h2>
+          <p>
+            Jelajahi berbagai pilihan produk digital berkualitas dengan
+            pencarian instan dan informasi harga terupdate langsung dari sistem.
+          </p>
+
+          <div class="hero-search">
+            <input
+              type="text"
+              id="user-search-input"
+              placeholder="Cari nama produk yang kamu butuhkan..."
+            />
+            <button id="user-btn-search" type="button">Cari Produk</button>
+            <button id="user-btn-reset" type="button" class="btn-hero-reset">
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalog-grid" class="product-grid">
+        <p>Memuat katalog produk dari server...</p>
+      </section>
+
+      <div class="card pagination-bar">
+        <span id="user-page-info">Halaman 1 dari 1 (Total: 0 produk)</span>
+        <div class="row">
+          <button id="user-btn-prev" type="button" disabled>
+            &laquo; Sebelumnya
+          </button>
+          <button id="user-btn-next" type="button" disabled>
+            Berikutnya &raquo;
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal Detail Produk untuk User -->
+    <div id="detail-modal" class="modal-backdrop">
+      <div class="modal-box">
+        <h3 id="modal-prod-name">Detail Produk</h3>
+        <div class="modal-fields">
+          <p><strong>ID Produk:</strong> <span id="modal-prod-id"></span></p>
+          <p>
+            <strong>Kategori:</strong>
+            <span id="modal-prod-cat" class="badge"></span>
+          </p>
+          <p>
+            <strong>Harga Satuan:</strong>
+            <span id="modal-prod-price" class="product-price"></span>
+          </p>
+        </div>
+        <div class="row" style="justify-content: flex-end">
+          <button id="btn-close-detail" type="button" class="btn-secondary">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="assets/js/user_main.js"></script>
+  </body>
+</html>

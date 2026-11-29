@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Manajemen Katalog</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <h1>Dashboard Admin Katalog</h1>
+    <div class="nav-links">
+      <a href="index.html">Katalog User</a>
+      <a href="admin.html" class="active">Dashboard Admin</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Ringkasan Statistik -->
+    <section class="stats-grid">
+      <div class="stat-box">
+        <span>Total Produk Terdaftar</span>
+        <h3 id="stat-total-items">0</h3>
+      </div>
+      <div class="stat-box">
+        <span>Kategori Ditampilkan</span>
+        <h3 id="stat-total-categories">0</h3>
+      </div>
+      <div class="stat-box">
+        <span>Halaman Aktif</span>
+        <h3 id="stat-active-page">1 / 1</h3>
+      </div>
+    </section>
+
+    <!-- 1. CREATE: Transaksi Atomik Multi-Tabel -->
+    <section class="card">
+      <h2 class="section-title">1. Tambah Produk & Kategori Baru</h2>
+      <form id="admin-create-form" class="row">
+        <input type="text" id="category_name" placeholder="Nama Kategori (misal: Elektronik)">
+        <input type="text" id="product_name" placeholder="Nama Produk (misal: Monitor 24 Inch)">
+        <input type="number" id="price" placeholder="Harga (Rp)" min="0">
+        <button type="submit">Simpan Produk</button>
+      </form>
+      <small id="admin-feedback" class="feedback"></small>
+    </section>
+
+    <!-- 2. READ, UPDATE & DELETE -->
+    <section class="card">
+      <h2 class="section-title">2. Kelola Data Produk</h2>
+      <div class="row">
+        <input type="text" id="admin-search-input" placeholder="Cari produk berdasarkan nama...">
+        <button id="admin-btn-search" type="button">Cari</button>
+        <button id="admin-btn-reset" type="button" class="btn-secondary">Reset</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Produk</th>
+              <th>Kategori</th>
+              <th>Harga</th>
+              <th>Aksi CRUD</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tbody">
+            <tr><td colspan="5">Memuat data dari server Flask...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination-bar">
+        <span id="admin-page-info">Halaman 1 dari 1 (Total: 0 item)</span>
+        <div class="row">
+          <button id="admin-btn-prev" type="button" disabled>&laquo; Sebelumnya</button>
+          <button id="admin-btn-next" type="button" disabled>Berikutnya &raquo;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal UPDATE (PUT) -->
+  <div id="edit-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>Edit Produk #<span id="edit-id-label"></span></h3>
+      <form id="admin-edit-form">
+        <input type="hidden" id="edit-id">
+        <div class="modal-fields">
+          <input type="text" id="edit-category" placeholder="Nama Kategori" required>
+          <input type="text" id="edit-name" placeholder="Nama Produk" required>
+          <input type="number" id="edit-price" placeholder="Harga (Rp)" min="0" required>
+        </div>
+        <div class="row" style="justify-content: flex-end;">
+          <button type="button" id="btn-cancel-edit" class="btn-secondary">Batal</button>
+          <button type="submit">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/admin_main.js"></script>
+</body>
+</html>
